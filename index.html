@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الصفحة الرئيسية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Video Background -->
+    <video autoplay loop muted class="video-background">
+        <source src="video.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="container">
+            <div class="logo">
+                <img src="logo.png" alt="شعار الجامعة" width="200" height="50">
+                <span></span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#about">عن الجامعة</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+            </nav>
+            <button class="sidebar-toggle" id="sidebar-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+  
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>مرحباً بكم في جامعة الدلتا التكنولوجية</h1>
+                <p>نحن نقدم تعليماً عالي الجودة وفرصاً للنمو الأكاديمي والمهني.</p>
+                <img src="unv.jpg" alt="رسم توضيحي للجامعة" class="hero-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- Cards Section -->
+    <section class="cards-section">
+        <div class="container">
+            <div class="cards">
+                <!-- Left Card: Numeric Info -->
+                <div class="card info-card">
+                    <h2>إحصائيات الجامعة</h2>
+                    <div class="stat">
+                        <span class="number" id="student-count">5000</span>
+                        <span class="label">طالب</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number">200</span>
+                        <span class="label">أستاذ</span>
+                    </div>
+                    <div class="progress-bar">
+                        <label>معدل الرضا: <span id="satisfaction-rate">85</span>%</label>
+                        <div class="progress" id="progress-bar" style="width: 85%;"></div>
+                    </div>
+                </div>
+
+                <!-- Right Card: Form -->
+                <div class="card form-card">
+                    <h2>التسجيل في المنصة</h2>
+                    <form id="registration-form">
+                        <div class="form-group">
+                            <label for="name">الاسم الكامل</label>
+                            <input type="text" id="name" name="name" required>
+                            <span class="error" id="name-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني</label>
+                            <input type="email" id="email" name="email" required>
+                            <span class="error" id="email-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">الهاتف</label>
+                            <input type="tel" id="phone" name="phone" required>
+                            <span class="error" id="phone-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="grade">الفرقة</label>
+                            <select id="grade" name="grade" required>
+                                <option value="">اختر الفرقة</option>
+                                <option value="first">الأولى</option>
+                                <option value="second">الثانية</option>
+                                <option value="third">الثالثة</option>
+                                <option value="fourth">الرابعة</option>
+                            </select>
+                            <span class="error" id="grade-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="specialization">التخصص</label>
+                            <select id="specialization" name="specialization" required>
+                                <option value="">اختر التخصص</option>
+                                <option value="it">IT</option>
+                                <option value="renewable-energy">تكنولوجيا الطاقة الجديدة والمتجددة</option>
+                                <option value="stamps">تكنولوجيا الإستمبات</option>
+                                <option value="refrigeration">تكنولوجيا التبريد والتكييف</option>
+                                <option value="prosthetics">تكنولوجيا الأطراف الصناعية</option>
+                                <option value="autotronics">تكنولوجيا الأوتوترونكس</option>
+                                <option value="mechatronics">تكنولوجيا الميكاترونكس</option>
+                            </select>
+                            <span class="error" id="specialization-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label>نوع الدورة</label>
+                            <div class="radio-group">
+                                <input type="radio" id="online" name="course-type" value="online" checked>
+                                <label for="online">عبر الإنترنت</label>
+                                <input type="radio" id="offline" name="course-type" value="offline">
+                                <label for="offline">حضوري</label>
+                            </div>
+                        </div>
+                        <div class="form-group" id="location-group" style="display: none;">
+                            <label for="location">الموقع</label>
+                            <select id="location" name="location">
+                                <option value="">اختر الموقع</option>
+                                <option value="riyadh">الرياض</option>
+                                <option value="jeddah">جدة</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="payment">طريقة الدفع</label>
+                            <select id="payment" name="payment" required>
+                                <option value="">اختر طريقة الدفع</option>
+                                <option value="credit">بطاقة ائتمان</option>
+                                <option value="paypal">باي بال</option>
+                            </select>
+                        </div>
+                        <div class="payment-icons">
+                            <img   src="visa.png" alt="فيزا"  width="60" height="100" id="aw" >
+                            <img src="meza.png" alt="ماستركارد">
+                            <img src="paypal.png" alt="باي بال">
+                        </div>
+                        <button type="submit" class="cta-button" id="submit-btn">تسجيل</button>
+                    </form>
+                    <div id="confirmation" class="confirmation" style="display: none;">
+                        <p>تم التسجيل بنجاح! شكراً لك.</p>
+                        <div id="feedback-section" style="display: none;">
+                            <h3>تقييم الخدمة</h3>
+                            <div class="rating">
+                                <label>الرضا العام:</label>
+                                <div class="stars">
+                                    <input type="radio" id="star5" name="rating" value="5"><label for="star5">☆</label>
+                                    <input type="radio" id="star4" name="rating" value="4"><label for="star4">☆</label>
+                                    <input type="radio" id="star3" name="rating" value="3"><label for="star3">☆</label>
+                                    <input type="radio" id="star2" name="rating" value="2"><label for="star2">☆</label>
+                                    <input type="radio" id="star1" name="rating" value="1"><label for="star1">☆</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="review">مراجعة (اختياري):</label>
+                                <textarea id="review" name="review" rows="4" placeholder="شاركنا برأيك..."></textarea>
+                            </div>
+                            <button type="button" id="submit-feedback" class="cta-button">إرسال التقييم</button>
+                            <div id="feedback-confirmation" class="confirmation" style="display: none;">
+                                <p>شكراً لتقييمك! تم استلام مراجعتك.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
